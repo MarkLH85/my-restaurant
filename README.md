@@ -33,11 +33,17 @@ npm run dev
 Open http://localhost:5173. Vite proxies `/api` requests to the local Express
 server on port 3002.
 
-## Deploy on Render
+## Deploy on Vercel
 
-The included `render.yaml` deploys the frontend and API together as one web
-service. Render builds the Vite app, then Express serves both the static site
-and `/api` routes. No API key is required; the app calls TheMealDB.
+Deploy `backend` and `frontend` as separate Vercel projects from this
+repository:
+
+- Set the backend project's root directory to `backend` and set
+  `FRONTEND_ORIGIN` to the frontend's production URL.
+- Set the frontend project's root directory to `frontend` and set
+  `VITE_API_URL` to the backend's production URL followed by `/api/recipes`.
+
+The API uses TheMealDB and does not require an API key.
 
 ## Project features
 

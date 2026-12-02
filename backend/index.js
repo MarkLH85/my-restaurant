@@ -1,14 +1,11 @@
 import axios from "axios";
 import cors from "cors";
 import express from "express";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const app = express();
 const port = Number(process.env.PORT) || 3002;
 const frontendOrigin = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
 const mealDbUrl = "https://www.themealdb.com/api/json/v1/1";
-const frontendDist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
 
 app.use(cors({ origin: frontendOrigin }));
 app.use(express.json());
@@ -79,19 +76,6 @@ app.get("/api/recipes/:id", async (req, res) => {
   } catch (error) {
     return handleProviderError(res, error);
   }
-});
-
-app.use(express.static(frontendDist));
-app.get(/.*/, (req, res, next) => {
-  if (req.path.startsWith("/api/")) {
-    return next();
-  }
-
-  res.sendFile(path.join(frontendDist, "index.html"), (error) => {
-    if (error) {
-      next(error);
-    }
-  });
 });
 
 app.listen(port, () => {

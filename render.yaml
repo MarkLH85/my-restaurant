@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: my-restaurant-marklh85
-    runtime: node
-    plan: free
-    buildCommand: npm --prefix backend ci && npm --prefix frontend ci && npm --prefix frontend run build
-    startCommand: npm --prefix backend start
-    healthCheckPath: /api/health
